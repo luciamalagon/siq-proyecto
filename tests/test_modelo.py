@@ -113,7 +113,8 @@ def test_precedente_que_no_existe():
 
 def test_ciclo():
     p = proyecto(
-        Actividad(id="A", duracion=1, precedentes=["B"]),
+        # Actividad(id="A", duracion=1, precedentes=["B"]),
+        Actividad(id="B", duracion=1, precedentes=["B"]),
         Actividad(id="B", duracion=1, precedentes=["A"]),
     )
     errores = validar(p)
@@ -125,8 +126,7 @@ def test_reduccion_mayor_que_la_duracion():
 
 def test_capacidad_que_no_cubre_la_demanda():
     p = cargar(EJEMPLO)
-    # p.abastecimiento.destinos[0].demanda = 10_000
-    p.abastecimiento.destinos[1].demanda = 10_000
+    p.abastecimiento.destinos[0].demanda = 10_000
     assert validar(p) == [
         "La capacidad total de los orígenes y candidatos no cubre la demanda"
     ]
