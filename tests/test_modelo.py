@@ -113,8 +113,7 @@ def test_precedente_que_no_existe():
 
 def test_ciclo():
     p = proyecto(
-        # Actividad(id="A", duracion=1, precedentes=["B"]),
-        Actividad(id="B", duracion=1, precedentes=["B"]),
+        Actividad(id="A", duracion=1, precedentes=["B"]),
         Actividad(id="B", duracion=1, precedentes=["A"]),
     )
     errores = validar(p)
