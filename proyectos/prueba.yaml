@@ -1,0 +1,57 @@
+nombre: prueba
+unidad_tiempo: días
+moneda: €
+actividades:
+- id: '5'
+  nombre: Proyecto cinco
+  precedentes: []
+  duracion: 120
+  reduccion_max: 0
+  coste: 0
+  coste_reduccion: 0
+  recurso: 0
+- id: '4'
+  nombre: Proyecto cuatro
+  precedentes:
+  - '5'
+  duracion: 24
+  reduccion_max: 0
+  coste: 0
+  coste_reduccion: 0
+  recurso: 0
+- id: '2'
+  nombre: Proyecto dos
+  precedentes:
+  - '4'
+  duracion: 2
+  reduccion_max: 0
+  coste: 0
+  coste_reduccion: 0
+  recurso: 0
+- id: '6'
+  nombre: Proyecto seis
+  precedentes:
+  - '2'
+  duracion: 720
+  reduccion_max: 0
+  coste: 0
+  coste_reduccion: 0
+  recurso: 0
+- id: '3'
+  nombre: Proyecto tres
+  precedentes:
+  - '6'
+  duracion: 6
+  reduccion_max: 0
+  coste: 0
+  coste_reduccion: 0
+  recurso: 0
+- id: '1'
+  nombre: Proyecto uno
+  precedentes:
+  - '3'
+  duracion: 1
+  reduccion_max: 0
+  coste: 0
+  coste_reduccion: 0
+  recurso: 0
