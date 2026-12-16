@@ -28,7 +28,7 @@ def llamar(nombre, args=None):
 def test_herramientas_registradas():
     tools = {t.name: t for t in asyncio.run(servidor.mcp.list_tools())}
     assert set(tools) == {"cargar_proyecto", "ver_proyecto",
-                          "validar_proyecto", "modificar_actividad","transporte","camino_critico"}
+                          "validar_proyecto", "modificar_actividad","transporte","camino_critico","localizar_planta","cerrar_plantas"}
     assert tools["cargar_proyecto"].input_schema["required"] == ["nombre"]
 
 
@@ -67,7 +67,7 @@ def test_un_cambio_invalido_no_guarda_nada(base):
 
 def test_sin_proyecto_cargado():
     for nombre, args in [("ver_proyecto", {}), ("validar_proyecto", {}),
-                         ("modificar_actividad", {"id": "A", "duracion": 1}),("transporte", {}),("camino_critico", {})]:
+                         ("modificar_actividad", {"id": "A", "duracion": 1}),("transporte", {}),("camino_critico", {}),("localizar_planta", {}),("cerrar_plantas", {"n_plantas": 2})]:
         assert "No hay proyecto cargado" in llamar(nombre, args)["error"]
 
 
