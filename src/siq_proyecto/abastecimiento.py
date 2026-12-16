@@ -101,9 +101,7 @@ def cerrar_plantas(p: Proyecto, n_plantas: int, con_coste_fijo: bool = False) ->
 def localizar_planta(p: Proyecto) -> dict:
     """Localiza plantas nuevas con el menor coste de construcción, mantenimiento y transporte."""
     ab = p.abastecimiento
-    if ab is None:
-        raise ValueError("El proyecto no tiene datos de abastecimiento")
-    if not ab.candidatos:
+    if ab is None or not ab.candidatos:
         raise ValueError("El proyecto no tiene candidatas para construir plantas")
 
     plantas = {o.id: o for o in ab.candidatos}
